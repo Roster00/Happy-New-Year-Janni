@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0a24">
+<title>Happy New Year, Janni</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,500;1,400;1,500&display=swap">
+
+<script>
+/* ============================================================
+   BABU, EDIT THIS PART. Everything else can stay as it is.
+   ============================================================ */
+
+// The midnight letter. One paragraph per line. Blank lines are ignored.
+const LETTER = `
+Happy New Year, Janni. A year ago we were two people who bickered over nothing, and somehow that turned into the best year of my life. We've fought, we've teased each other endlessly, I've cut you off mid-sentence and you've been the one to roll your eyes, and still, every single day, we chose each other.
+
+This year we've been through so much, and through all of it, you've been my home. Now we're finally together, after a year of everything that brought us here, and I don't want to waste a second of what comes next.
+
+So here's my promise: no matter how bad the day is, no matter what's happening in your life or mine, I'll be right here with you, every time, every moment. No matter how hard you push me away, I'll still come back to you. No matter how much you bully me, no matter how loudly we fight or how bad things get, I'm still going to come back to you.
+
+Happy New Year, my bacha, my cutu, my sweetu, my puchu puchu, my waifu, my cupcake, my pumpkin pie, my favourite person in the world.
+`;
+
+// The song lyrics. Paste them between the backticks, one line per line.
+// Leave a blank line between verses. If this stays empty, no lyrics are shown.
+const LYRICS = `
+`;
+
+// The song itself: save it as song.mp3 in the same folder as this file.
+const SONG_FILE = "song.mp3";
+
+/* To rehearse midnight without waiting, add this to the end of the address:
+     ?test=30           midnight arrives 30 seconds from now
+     ?test=60&pace=1    all 60 lines in one minute, then midnight        */
+</script>
+
+<style>
+  :root {
+    --night: #0b0a24;
+    --ink: #f8f0e8;
+    --muted: #bcb1d4;
+    --gold: #f3cf83;
+    --rose: 245, 150, 180;
+    --tease: 243, 200, 115;
+    --close: 150, 190, 255;
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { background: var(--night); color-scheme: dark; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: var(--serif);
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  body.locked { overflow: hidden; }
+
+  /* ---------- sky ---------- */
+  .sky, #back, .grain { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .sky {
+    background:
+      radial-gradient(90% 55% at 50% -8%, rgba(126, 70, 170, .55), transparent 70%),
+      radial-gradient(70% 40% at 50% 108%, rgba(190, 80, 120, .22), transparent 70%),
+      linear-gradient(#120d30, var(--night) 55%, #0d0a26);
+  }
+  .grain {
+    opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  #front { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+  /* ---------- page ---------- */
+  main {
+    position: relative;
+    max-width: 660px;
+    margin: 0 auto;
+    padding: clamp(64px, 11vh, 110px) 20px 130px;
+    transition: opacity .8s;
+  }
+  body.locked main, body.locked .timeline { opacity: 0; visibility: hidden; }
+
+  header { text-align: center; }
+  .kicker { font: 500 1.6rem/1.2 var(--hand); color: rgb(var(--rose)); margin: 0; }
+  h1 {
+    font-weight: 500; font-style: italic;
+    font-size: clamp(2.5rem, 9.5vw, 4.3rem);
+    line-height: 1.08; letter-spacing: -.01em;
+    margin: .15em 0 .3em; text-wrap: balance;
+  }
+  .tagline { color: var(--muted); font-size: 1.08rem; max-width: 26em; margin: 0 auto; text-wrap: balance; }
+
+  .clock { display: flex; justify-content: center; gap: clamp(12px, 5vw, 34px); margin: 38px 0 30px; }
+  .unit { min-width: 3.4rem; }
+  .shimmer {
+    color: var(--gold);
+    background: linear-gradient(100deg, #d9a94f 20%, #fff3cf 45%, #f3cf83 58%, #d9a94f 85%) 0 0 / 250% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+  @keyframes shimmer { to { background-position: -250% 0; } }
+  .num {
+    display: block;
+    font-size: clamp(2.5rem, 11vw, 4rem); line-height: 1.15;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .lab { color: var(--muted); font-size: .92rem; }
+  .arrived { font-style: italic; font-size: clamp(2.3rem, 9vw, 3.8rem); line-height: 1.2; margin: 38px 0 30px; text-align: center; }
+
+  button {
+    font: 500 1.08rem/1 var(--serif);
+    min-height: 48px; padding: 0 28px;
+    border-radius: 99px; border: 1px solid rgba(243, 207, 131, .5);
+    background: transparent; color: var(--gold); cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  button:hover { background: rgba(243, 207, 131, .14); }
+  button.main { background: var(--gold); color: #2a1838; border-color: var(--gold); }
+  button.main:hover { background: #ffe3a6; }
+  :focus-visible { outline: 3px solid #fff3cf; outline-offset: 3px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+  .card {
+    border: 1px solid rgba(188, 177, 212, .2);
+    background: rgba(24, 18, 54, .72);
+    border-radius: 24px;
+    padding: 26px clamp(18px, 5vw, 32px);
+    margin-top: 22px;
+  }
+  h2 { font-style: italic; font-weight: 500; font-size: 1.45rem; line-height: 1.25; margin: 0 0 14px; color: var(--gold); }
+
+  /* ---------- the message ---------- */
+  .message {
+    --m: 188, 177, 212;
+    position: relative;
+    margin-top: 34px;
+    display: grid; place-items: center;
+    min-height: 220px;
+    text-align: center;
+    border-color: rgba(var(--m), .42);
+    background: linear-gradient(rgba(var(--m), .17), rgba(var(--m), .08)), rgba(20, 15, 48, .78);
+    box-shadow: 0 0 70px -18px rgba(var(--m), .5);
+    transition: border-color .8s, box-shadow .8s;
+  }
+  .message[data-mood="sweet"], li[data-mood="sweet"] { --m: var(--rose); }
+  .message[data-mood="tease"], li[data-mood="tease"] { --m: var(--tease); }
+  .message[data-mood="close"], li[data-mood="close"] { --m: var(--close); }
+  .line { font: 600 clamp(2rem, 6.6vw, 2.8rem)/1.18 var(--hand); margin: 0; }
+  .ghost { color: transparent; }
+  .caret { border-right: 2px solid rgb(var(--m, var(--rose))); margin-right: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { border-color: transparent; } }
+  .spark {
+    position: absolute; width: 16px; height: 16px; opacity: 0; pointer-events: none;
+    background: #fff6dc;
+    clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+    animation: spark 1.5s ease-out both;
+  }
+  @keyframes spark { 0% { opacity: 0; transform: scale(.2) rotate(0); } 40% { opacity: .95; transform: scale(1) rotate(30deg); } 100% { opacity: 0; transform: scale(.3) rotate(70deg); } }
+
+  .tally { text-align: center; color: var(--muted); margin: 16px 0 0; min-height: 1.6em; text-wrap: balance; }
+  .tally b { color: var(--gold); font-weight: 500; font-size: 1.25em; font-variant-numeric: lining-nums; }
+
+  /* ---------- wish and archive ---------- */
+  textarea {
+    display: block; width: 100%; min-height: 96px; resize: vertical;
+    font: 500 1.6rem/1.3 var(--hand); color: var(--ink);
+    background: rgba(8, 6, 28, .6); border: 1px solid rgba(188, 177, 212, .35);
+    border-radius: 14px; padding: 12px 16px;
+  }
+  textarea::placeholder { color: #9b90b8; opacity: 1; }
+  .wishrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; }
+  .status { color: var(--muted); margin: 0; }
+  .archive { overflow-anchor: none; max-height: 380px; overflow-y: auto; margin: 0 -8px; padding: 0 8px; border-radius: 8px; overscroll-behavior: contain; }
+  .archive ol { list-style: none; margin: 0; padding: 0; }
+  .archive li { font: 500 1.5rem/1.28 var(--hand); padding: 9px 0; color: rgb(var(--m)); border-bottom: 1px solid rgba(188, 177, 212, .13); }
+  .archive li:last-child { border: 0; }
+  .wished { font: 500 1.6rem/1.3 var(--hand); border-radius: 14px; background: rgba(var(--rose), .13); padding: 12px 16px; margin: 0 0 14px; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .wished span { display: block; font: 400 .92rem/1.5 var(--serif); color: var(--muted); }
+  .empty { color: var(--muted); margin: 0; }
+
+  /* ---------- bottom timeline ---------- */
+  .timeline {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    padding: 24px 24px calc(20px + env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, rgba(9, 7, 30, .96) 45%);
+    transition: opacity .8s;
+  }
+  .track { position: relative; max-width: 660px; height: 5px; margin: 0 auto; border-radius: 9px; background: rgba(188, 177, 212, .25); }
+  .fill { height: 100%; width: 100%; border-radius: 9px; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, rgb(var(--rose)), var(--gold) 70%, rgb(var(--close))); }
+  .mark { position: absolute; top: 50%; width: 22px; height: 22px; margin: -11px; }
+  .mark path { fill: #4a4068; stroke: #0d0a26; stroke-width: 2; transition: fill .6s; }
+  .mark.lit path { fill: rgb(var(--rose)); }
+
+  /* ---------- midnight ---------- */
+  .midnight {
+    position: fixed; inset: 0; z-index: 20; overflow-y: auto;
+    background: rgba(9, 7, 30, .5);
+    animation: reveal 1.6s ease both;
+    -webkit-overflow-scrolling: touch;
+  }
+  @keyframes reveal { from { opacity: 0; } }
+  .sheet { max-width: 640px; margin: 0 auto; padding: clamp(90px, 15vh, 140px) 22px 120px; }
+  .sheet h1 { text-align: center; margin: 0 0 1em; }
+  .letter p, .lyrics p { text-shadow: 0 1px 14px #0b0a24, 0 0 3px #0b0a24; }
+  .letter p { font-style: italic; font-size: clamp(1.2rem, 4.4vw, 1.42rem); line-height: 1.68; margin: 0 0 1.05em; opacity: 0; transition: opacity 1.2s; }
+  .letter p.on { opacity: 1; }
+  .after { opacity: 0; visibility: hidden; transition: opacity 1.4s; }
+  .after.on { opacity: 1; visibility: visible; }
+  .total { font: 600 clamp(1.8rem, 6vw, 2.2rem)/1.25 var(--hand); color: var(--gold); text-align: center; margin: 1.6em 0; text-wrap: balance; }
+  .oursong { text-align: center; margin-top: 3em; }
+  .oursong h2 { font-size: 2rem; }
+  .lyrics { margin-top: 24px; }
+  .lyrics p { font: 500 1.65rem/1.35 var(--hand); margin: 0; min-height: 1.35em; opacity: 0; transition: opacity 1.8s; }
+  .lyrics p.on { opacity: 1; }
+  .midnight .card { margin-top: 3em; }
+  .close { position: fixed; top: 16px; right: 16px; z-index: 21; background: #15102f; }
+  .close:hover { background: #2b2150; }
+  .skip { display: block; margin: 0 auto; }
+  .testnote { border: 1px dashed var(--gold); border-radius: 12px; padding: 12px 16px; color: var(--gold); white-space: pre-line; }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .shimmer, .caret, .spark, .midnight { animation: none; }
+    .letter p, .lyrics p, .after, main, .timeline { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<canvas id="back" aria-hidden="true"></canvas>
+<div class="grain"></div>
+
+<main id="page">
+  <header>
+    <p class="kicker">for Janni, from Babu</p>
+    <h1>Happy New Year, Janni</h1>
+    <p class="tagline">Two people who fight every day, and still choose each other every day.</p>
+  </header>
+
+  <div class="clock" id="clock" role="timer" aria-label="Time until midnight">
+    <div class="unit" style="text-align:center"><span class="num shimmer" id="d">0</span><span class="lab" id="dl">days</span></div>
+    <div class="unit" style="text-align:center"><span class="num shimmer" id="h">00</span><span class="lab" id="hl">hours</span></div>
+    <div class="unit" style="text-align:center"><span class="num shimmer" id="m">00</span><span class="lab" id="ml">minutes</span></div>
+    <div class="unit" style="text-align:center"><span class="num shimmer" id="s">00</span><span class="lab" id="sl">seconds</span></div>
+  </div>
+  <p class="arrived shimmer" id="arrived" hidden>Happy New Year!</p>
+
+  <div class="actions">
+    <button class="main" id="start">Start</button>
+    <button class="main" id="reopen" hidden>Open your letter</button>
+    <button class="songbtn" hidden>Play our song</button>
+  </div>
+
+  <section class="card message" id="message" aria-label="Message">
+    <p class="line" id="line" aria-hidden="true"></p>
+  </section>
+  <p class="sr" id="live" aria-live="polite"></p>
+  <p class="tally" id="tally"></p>
+
+  <section class="card">
+    <h2 id="archtitle">Every message, saved for you</h2>
+    <div class="archive" id="archive" tabindex="0" role="region" aria-labelledby="archtitle">
+      <p class="wished" id="wished" hidden></p>
+      <p class="empty" id="empty">Each line will be kept here once you've read it.</p>
+      <ol id="list"></ol>
+    </div>
+  </section>
+</main>
+
+<div class="timeline" aria-hidden="true">
+  <div class="track">
+    <div class="fill" id="fill"></div>
+    <svg class="mark" data-at="30" viewBox="0 0 24 24" style="left:50%"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/></svg>
+    <svg class="mark" data-at="15" viewBox="0 0 24 24" style="left:75%"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/></svg>
+    <svg class="mark" data-at="5" viewBox="0 0 24 24" style="left:91.667%"><path d="M12 21C5 15.500 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 7.500-10 13z"/></svg>
+  </div>
+</div>
+
+<div class="midnight" id="midnight" role="dialog" aria-modal="true" aria-labelledby="mtitle" hidden>
+  <button class="close" id="close">Close</button>
+  <div class="sheet">
+    <h1 id="mtitle" class="shimmer">Happy New Year, Janni</h1>
+    <div class="letter" id="letter"></div>
+    <button class="skip" id="skip">Show the whole letter</button>
+    <div class="after" id="after">
+      <p class="total" id="total"></p>
+      <section class="oursong" id="oursong">
+        <h2>Our song</h2>
+        <button class="songbtn" hidden>Play our song</button>
+        <div class="lyrics" id="lyrics"></div>
+      </section>
+      <form class="card" id="wishform">
+        <h2><label for="wish">Write one wish for the year ahead</label></h2>
+        <textarea id="wish" maxlength="600" placeholder="This year, I want us to…"></textarea>
+        <div class="wishrow">
+          <button type="submit" id="wishsave">Save my wish</button>
+          <p class="status" id="wishstatus" role="status"></p>
+        </div>
+      </form>
+    </div>
+    <p class="testnote" id="testnote" hidden></p>
+  </div>
+</div>
+
+<canvas id="front" aria-hidden="true"></canvas>
+<audio id="song" preload="auto"></audio>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+
+/* ---------- the 60 lines: s = sweet, t = teasing, c = closing ---------- */
+const LINES = [
+  ["s", "Sixty, Janni, the countdown to our new year starts with you."],
+  ["t", "Fifty-nine, dumbo, stop smiling at your screen like that."],
+  ["s", "Fifty-eight, I'm going to miss you the moment this ends."],
+  ["s", "Fifty-seven, you're the best thing that happened to me this year."],
+  ["t", "Fifty-six, cupcake, I'd still choose you after every fight."],
+  ["t", "Fifty-five, I'm not saying sorry, but I'm thinking about you."],
+  ["s", "Fifty-four, pumpkin pie, the new year can wait a little longer for you."],
+  ["s", "Fifty-three, you're the reason I keep smiling at my phone."],
+  ["t", "Fifty-two, you still drive me crazy, and I still wouldn't trade you."],
+  ["t", "Fifty-one, sweetu, every argument we've had only made me want you more."],
+  ["s", "Fifty, I'm counting every second I get to spend with you."],
+  ["s", "Forty-nine, Kuchu Puchu, you're my favourite person in the world."],
+  ["t", "Forty-eight, you can roll your eyes all you want, I still love you."],
+  ["t", "Forty-seven, Janni, you're my favourite trouble."],
+  ["t", "Forty-six, I'll be right here, no matter how we fight."],
+  ["s", "Forty-five, you make every ordinary moment feel special."],
+  ["t", "Forty-four, dumbo, you're stuck with me forever."],
+  ["t", "Forty-three, you're worth every argument."],
+  ["s", "Forty-two, I'd still come back to you, every time."],
+  ["s", "Forty-one, my waifu, I'm so glad it's you."],
+  ["s", "Forty, the best year of my life was the one with you in it."],
+  ["t", "Thirty-nine, I'm proud of us, even when we fight."],
+  ["s", "Thirty-eight, you're my home, cupcake."],
+  ["s", "Thirty-seven, I'm not letting go of you."],
+  ["s", "Thirty-six, every day with you is a good day."],
+  ["s", "Thirty-five, you still make me laugh louder than anyone."],
+  ["s", "Thirty-four, I'll keep choosing you."],
+  ["t", "Thirty-three, sweetu, you're my favourite person to annoy."],
+  ["s", "Thirty-two, my bacha, you're my everything."],
+  ["s", "Thirty-one, halfway there, and I'm already smiling."],
+  ["t", "Thirty, I love the way you cut me off, and I love you more."],
+  ["s", "Twenty-nine, through every bad day, I'm still here."],
+  ["t", "Twenty-eight, you're the best thing I've ever fought with."],
+  ["s", "Twenty-seven, Janni, you make the new year feel like home."],
+  ["s", "Twenty-six, I'm so lucky it's you."],
+  ["t", "Twenty-five, let's keep fighting and keep choosing each other."],
+  ["s", "Twenty-four, Kuchu Puchu, the future is ours."],
+  ["s", "Twenty-three, dumbo, I'm already excited for next year with you."],
+  ["s", "Twenty-two, no matter what, I'm coming back to you."],
+  ["s", "Twenty-one, I'd pick you a thousand times over."],
+  ["s", "Twenty, cupcake, you're my favourite good morning and good night."],
+  ["t", "Nineteen, you still annoy me, and I still adore you."],
+  ["s", "Eighteen, every second with you is worth it."],
+  ["s", "Seventeen, I'm holding your hand through all of it."],
+  ["s", "Sixteen, pumpkin pie, you're the sweetest part of my day."],
+  ["s", "Fifteen, Janni, you're the one I want beside me always."],
+  ["s", "Fourteen, I'm counting down to every new day with you."],
+  ["s", "Thirteen, my waifu, I can't wait to make more memories."],
+  ["t", "Twelve, you're my favourite person, even when you're being impossible."],
+  ["s", "Eleven, I'm almost there, and you're almost mine to keep."],
+  ["c", "Ten, Kuchu Puchu, I'm still choosing you."],
+  ["c", "Nine, dumbo, one more year of us."],
+  ["c", "Eight, I love you more than I can say."],
+  ["c", "Seven, no matter what, I'm yours."],
+  ["c", "Six, my bacha, here's to us."],
+  ["c", "Five, cupcake, the countdown is almost over."],
+  ["c", "Four, I'll always find my way back to you."],
+  ["c", "Three, Janni, my heart is yours."],
+  ["c", "Two, I love you, dumbo."],
+  ["c", "One, Kuchu Puchu, it's almost time."]
+];
+const MOOD = { s: "sweet", t: "tease", c: "close" };
+const TOTAL_FIGHTS = LINES.filter(l => l[0] === "t").length;
+const CHECKPOINTS = [30, 15, 5];
+
+/* ---------- time ----------
+   Everything is worked out from the clock, so the last line always lands
+   right before midnight, even if the page was opened late or left in the
+   background. */
+const params = new URLSearchParams(location.search);
+const testSecs = parseFloat(params.get("test"));
+const TEST = testSecs > 0;
+const PACE = (TEST && parseFloat(params.get("pace")) > 0 ? parseFloat(params.get("pace")) : 9) * 1000;
+const SPAN = LINES.length * PACE;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function findTarget() {
+  const now = new Date();
+  if (TEST) return now.getTime() + testSecs * 1000;
+  // In the first week of January, midnight has just happened: the letter stays open.
+  if (now.getMonth() === 0 && now.getDate() <= 7) return new Date(now.getFullYear(), 0, 1).getTime();
+  return new Date(now.getFullYear() + 1, 0, 1).getTime();
+}
+const target = findTarget();
+const left = () => target - Date.now();
+
+/* ---------- state ---------- */
+let started = false, arrived = false, letterOpen = false;
+let current = -1, saved = 0, fights = 0;
+let typing = null;
+
+/* ---------- message card ---------- */
+function setLine(text, mood, instant) {
+  const box = $("message"), p = $("line");
+  if (mood) box.dataset.mood = mood; else delete box.dataset.mood;
+  p.textContent = "";
+  const seen = document.createElement("span"), caret = document.createElement("span"), ghost = document.createElement("span");
+  caret.className = "caret"; ghost.className = "ghost";
+  p.append(seen, caret, ghost);
+  $("live").textContent = text;
+  typing = { text, seen, ghost, t0: performance.now(), step: Math.min(38, PACE * .3 / text.length), shown: -1, line: current };
+  if (instant || calm) typing.step = 0;
+  drawTyping(performance.now());
+}
+function drawTyping(now) {
+  if (!typing) return;
+  const n = typing.step ? Math.min(typing.text.length, Math.floor((now - typing.t0) / typing.step)) : typing.text.length;
+  if (n === typing.shown) return;
+  typing.shown = n;
+  typing.seen.textContent = typing.text.slice(0, n);
+  typing.ghost.textContent = typing.text.slice(n);
+  if (n === typing.text.length) {
+    const i = typing.line;
+    typing = null;
+    if (i >= 0) saveUpTo(i + 1);
+  }
+}
+function sparkle() {
+  if (calm) return;
+  const box = $("message");
+  box.querySelectorAll(".spark").forEach(e => e.remove());
+  for (let i = 0; i < 7; i++) {
+    const e = document.createElement("i");
+    e.className = "spark";
+    const side = i % 2 ? 84 + Math.random() * 12 : 2 + Math.random() * 12;
+    e.style.cssText = `left:${side}%;top:${6 + Math.random() * 82}%;animation-delay:${i * .16}s;scale:${.5 + Math.random() * .7}`;
+    box.append(e);
+  }
+}
+
+/* ---------- archive ---------- */
+function saveUpTo(n) {
+  if (n <= saved) return;
+  const box = $("archive");
+  const atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+  for (; saved < n; saved++) {
+    const li = document.createElement("li");
+    li.dataset.mood = MOOD[LINES[saved][0]];
+    li.textContent = LINES[saved][1];
+    $("list").append(li);
+  }
+  $("empty").hidden = true;
+  if (atEnd) box.scrollTop = box.scrollHeight;
+}
+function countFights(upto) {
+  const n = LINES.slice(0, upto).filter(l => l[0] === "t").length;
+  if (n === fights && $("tally").textContent) return;
+  fights = n;
+  const el = $("tally"), b = document.createElement("b");
+  b.textContent = n;
+  el.replaceChildren("Fight counter: ", b, n === TOTAL_FIGHTS ? ", and we still chose each other." : "");
+}
+
+/* ---------- the clock ---------- */
+const pad = n => String(n).padStart(2, "0");
+function put(id, v) { const e = $(id); if (e.textContent !== v) e.textContent = v; }
+
+function tick() {
+  const ms = left();
+  if (ms <= 0) { if (!arrived) arrive(); return; }
+
+  const t = Math.ceil(ms / 1000);
+  // Days, then hours, then minutes disappear once there are none left.
+  let showing = false;
+  for (const [id, name, v] of [
+    ["d", "day", Math.floor(t / 86400)],
+    ["h", "hour", Math.floor(t / 3600) % 24],
+    ["m", "minute", Math.floor(t / 60) % 60],
+    ["s", "second", t % 60]
+  ]) {
+    const first = !showing && (v > 0 || id === "s");
+    showing = showing || first;
+    $(id).parentElement.hidden = !showing;
+    put(id, first ? String(v) : pad(v));
+    put(id + "l", v === 1 ? name : name + "s");
+  }
+
+  if (!started || ms > SPAN) return;
+  const i = LINES.length - Math.ceil(ms / PACE);
+  if (i > current) {
+    const joinedLate = current === -1 && i > 0;
+    saveUpTo(i);
+    current = i;
+    setLine(LINES[i][1], MOOD[LINES[i][0]]);
+    countFights(i + 1);
+    sparkle();
+    if (!joinedLate && CHECKPOINTS.includes(LINES.length - i)) confetti(130);
+  }
+}
+
+function start() {
+  if (started) return;
+  started = true;
+  $("start").hidden = true;
+  unlockSong();
+  keepAwake();
+  if (left() > SPAN) {
+    const at = new Date(target - SPAN).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    setLine(`Your sixty lines begin at ${at}. Keep this page open, Janni.`);
+  }
+  tick();
+}
+
+/* ---------- midnight ---------- */
+function arrive() {
+  arrived = true;
+  current = LINES.length;
+  typing = null;
+  saveUpTo(LINES.length);
+  countFights(LINES.length);
+  $("clock").hidden = true;
+  $("arrived").hidden = false;
+  $("start").hidden = true;
+  $("reopen").hidden = false;
+  current = -1;
+  setLine("Happy New Year, Janni.", "sweet", true);
+  if (started) openLetter(true);
+}
+
+let run = 0;
+function openLetter(first) {
+  letterOpen = true;
+  const id = ++run;
+  $("reopen").textContent = "Read the letter again";
+  document.body.classList.add("locked");
+  $("page").inert = true;
+  $("midnight").hidden = false;
+  $("midnight").scrollTop = 0;
+  $("close").focus({ preventScroll: true });
+  if (first) { confetti(420); for (let i = 0; i < 6; i++) setTimeout(launch, i * 260); playSong(); }
+  $("total").textContent = `${TOTAL_FIGHTS} little fights on the counter, and we still chose each other.`;
+  buildSong();
+  writeLetter(id);
+}
+function closeLetter() {
+  letterOpen = false;
+  run++;
+  document.body.classList.remove("locked");
+  $("page").inert = false;
+  $("midnight").hidden = true;
+  if (!$("wished").hidden) $("archive").scrollTop = 0; // her wish sits at the top
+  $("reopen").focus({ preventScroll: true });
+}
+
+const nextFrame = () => new Promise(requestAnimationFrame);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+let skipping = false, handsOff = false;
+async function writeLetter(id) {
+  skipping = calm; handsOff = false;
+  $("skip").hidden = calm;
+  $("after").classList.remove("on");
+  const paras = LETTER.split("\n").map(s => s.trim()).filter(Boolean);
+  const nodes = paras.map(text => {
+    const p = document.createElement("p"), seen = document.createElement("span"), ghost = document.createElement("span");
+    ghost.className = "ghost"; ghost.style.textShadow = "none"; ghost.textContent = text;
+    p.append(seen, ghost);
+    return { p, seen, ghost, text };
+  });
+  $("letter").replaceChildren(...nodes.map(n => n.p));
+  if (!skipping) await wait(1500);
+
+  for (const n of nodes) {
+    if (id !== run) return;
+    n.p.classList.add("on");
+    let chars = 0, last = performance.now(), shown = 0;
+    while (chars < n.text.length && !skipping) {
+      const now = await nextFrame();
+      if (id !== run) return;
+      chars += Math.min(100, Math.max(0, now - last)) / 40;
+      last = now;
+      if (Math.floor(chars) === shown) continue;
+      shown = Math.floor(chars);
+      n.seen.textContent = n.text.slice(0, shown);
+      n.ghost.textContent = n.text.slice(shown);
+      follow(n.ghost);
+    }
+    n.seen.textContent = n.text; n.ghost.textContent = "";
+    if (!skipping) await wait(650);
+  }
+  if (id !== run) return;
+  $("skip").hidden = true;
+  $("after").classList.add("on");
+  if (!skipping) await wait(1800);
+  if (id !== run) return;
+  follow($("total"));
+  for (const p of $("lyrics").children) {
+    if (!calm) await wait(p.textContent ? 1900 : 700);
+    if (id !== run) return;
+    p.classList.add("on");
+    follow(p);
+  }
+}
+// Keep the line being written in view, until she scrolls for herself.
+function follow(el) {
+  if (handsOff) return;
+  const box = $("midnight"), y = el.getClientRects()[0];
+  if (y && y.top > box.clientHeight * .72) box.scrollBy({ top: y.top - box.clientHeight * .5, behavior: calm ? "auto" : "smooth" });
+}
+
+function buildSong() {
+  const text = LYRICS.trim();
+  $("lyrics").replaceChildren(...(text ? text.split("\n") : []).map(s => {
+    const p = document.createElement("p"); p.textContent = s.trim(); return p;
+  }));
+  showSong();
+  if (TEST) {
+    const notes = [];
+    if (!text) notes.push("No lyrics added yet.");
+    if (!songOK) notes.push(`${SONG_FILE} was not found next to this page.`);
+    $("testnote").hidden = !notes.length;
+    $("testnote").textContent = "Only shown in test mode:\n" + notes.join("\n");
+  }
+}
+
+/* ---------- song ---------- */
+const song = $("song");
+let songOK = true;
+song.addEventListener("error", () => { songOK = false; showSong(); });
+["play", "pause", "ended"].forEach(e => song.addEventListener(e, showSong));
+song.src = SONG_FILE;
+
+function showSong() {
+  document.querySelectorAll(".songbtn").forEach(b => {
+    b.hidden = !songOK || !arrived;
+    b.textContent = song.paused ? "Play our song" : "Pause our song";
+  });
+  $("oursong").hidden = !songOK && !LYRICS.trim();
+}
+// Browsers only allow sound after a tap, so Start plays the song silently for a moment.
+function unlockSong() {
+  if (left() <= 0) return;
+  song.muted = true;
+  song.play().then(() => {
+    if (!arrived) { song.pause(); song.currentTime = 0; }
+    song.muted = false;
+  }).catch(() => { song.muted = false; });
+}
+function playSong() {
+  if (!songOK) return;
+  song.muted = false;
+  song.play().catch(() => {});
+}
+
+/* ---------- keep the screen on ---------- */
+function keepAwake() {
+  if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request("screen").catch(() => {});
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (started) keepAwake(); tick(); } });
+
+/* ---------- wish ---------- */
+const WISH_KEY = "janni-wish";
+function showWish(text) {
+  const el = $("wished");
+  el.hidden = !text;
+  if (!text) return;
+  const tag = document.createElement("span");
+  tag.textContent = "Your wish";
+  el.replaceChildren(tag, text);
+  $("wishsave").textContent = "Update my wish";
+}
+try {
+  const w = localStorage.getItem(WISH_KEY);
+  if (w) { $("wish").value = w; showWish(w); }
+} catch (e) {}
+$("wishform").addEventListener("submit", e => {
+  e.preventDefault();
+  const text = $("wish").value.trim();
+  if (!text) { $("wishstatus").textContent = "Write your wish first, then save it."; $("wish").focus(); return; }
+  showWish(text);
+  try {
+    localStorage.setItem(WISH_KEY, text);
+    $("wishstatus").textContent = "Saved with your messages, on this device.";
+  } catch (err) {
+    $("wishstatus").textContent = "Saved for now, but this browser won't keep it after you close the page.";
+  }
+});
+
+/* ---------- sky: stars, hearts, fireworks, confetti ---------- */
+const back = $("back"), front = $("front");
+const bx = back.getContext("2d"), fx = front.getContext("2d");
+let W = 0, H = 0, stars = [], hearts = [], rockets = [], sparks = [], bits = [];
+const rnd = (a, b) => a + Math.random() * (b - a);
+const COLORS = ["#f3cf83", "#ff9dbb", "#a9c8ff", "#fff1d0", "#d8a4ff", "#ff7f9f"];
+
+function resize() {
+  const oldW = W;
+  W = innerWidth; H = innerHeight;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  for (const [c, x] of [[back, bx], [front, fx]]) {
+    c.width = W * dpr; c.height = H * dpr;
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  if (oldW !== W || !stars.length)
+    stars = Array.from({ length: Math.min(190, Math.round(W * H / 5200)) }, () => ({
+      x: Math.random(), y: Math.random() ** 1.3, r: rnd(.4, 1.5), p: rnd(0, 6.3), v: rnd(.5, 1.9)
+    }));
+}
+addEventListener("resize", resize);
+
+function heartPath(c, x, y, s) {
+  c.beginPath();
+  c.moveTo(x, y + s * .9);
+  c.bezierCurveTo(x - s * 1.5, y - s * .1, x - s * .8, y - s * 1.1, x, y - s * .35);
+  c.bezierCurveTo(x + s * .8, y - s * 1.1, x + s * 1.5, y - s * .1, x, y + s * .9);
+}
+function launch() {
+  if (calm || rockets.length > 14) return;
+  const h = rnd(H * .1, H * .45);
+  rockets.push({ x: rnd(W * .1, W * .9), y: H, vx: rnd(-25, 25), vy: -Math.sqrt(2 * 300 * (H - h)), color: COLORS[Math.random() * COLORS.length | 0] });
+}
+function burst(r) {
+  if (sparks.length > 1100) return;
+  const n = W < 600 ? 46 : 70, power = rnd(130, 240), second = COLORS[Math.random() * COLORS.length | 0];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 6.283 + rnd(-.05, .05), v = power * (i % 3 ? rnd(.85, 1) : rnd(.3, .6));
+    sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, fade: rnd(.5, .85), color: i % 3 ? r.color : second });
+  }
+}
+function confetti(n) {
+  if (calm) return;
+  if (W < 600) n *= .65;
+  for (let i = 0; i < n; i++) {
+    const leftSide = i % 2;
+    bits.push({
+      x: leftSide ? -10 : W + 10, y: H * rnd(.45, .8),
+      vx: (leftSide ? 1 : -1) * rnd(.15, 1) * Math.max(420, W * .95), vy: -rnd(.45, 1.1) * H,
+      w: rnd(5, 10), h: rnd(8, 14), a: rnd(0, 6.3), va: rnd(-7, 7), t: rnd(0, 6.3),
+      heart: Math.random() < .25, color: COLORS[Math.random() * COLORS.length | 0]
+    });
+  }
+}
+// Seconds between fireworks: slow at first, quick in the last two minutes, wild at the end.
+function gap(ms) {
+  if (arrived) return ms > -20000 ? .4 : letterOpen ? 2.4 : 1.3;
+  if (!started) return 9;
+  const s = ms / 1000;
+  if (s < 10) return .4;
+  if (s < 120) return .7 + s / 120 * 1.9;
+  return s < 540 ? 4 : 7;
+}
+
+let last = performance.now(), nextRocket = 1.5, nextHeart = 1;
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(.05, Math.max(0, now - last) / 1000), t = now / 1000, ms = left();
+  last = now;
+  drawTyping(now);
+
+  const p = Math.min(1, Math.max(0, 1 - ms / SPAN));
+  $("fill").style.transform = `scaleX(${p})`;
+  document.querySelectorAll(".mark").forEach(m => m.classList.toggle("lit", p >= 1 - m.dataset.at / 60));
+
+  bx.clearRect(0, 0, W, H);
+  bx.fillStyle = "#fff";
+  for (const s of stars) {
+    bx.globalAlpha = calm ? .6 : .25 + .6 * Math.abs(Math.sin(s.p + t * s.v * .6));
+    bx.beginPath(); bx.arc(s.x * W, s.y * H, s.r, 0, 6.283); bx.fill();
+  }
+
+  // Two stars, his and hers, drift together over the sixty lines and meet at midnight.
+  const spread = (1 - p) * Math.min(W * .4, 460), y = H * .055 + 14 + (1 - p) * 18;
+  twinStar(W / 2 - spread, y, "243,207,131", t, p);
+  twinStar(W / 2 + spread, y, "255,157,187", t + 1.4, p);
+
+  if (!calm) {
+    if ((nextHeart -= dt) < 0) {
+      nextHeart = rnd(.9, 2.4);
+      hearts.push({ x: rnd(0, W), y: H + 20, s: rnd(4, 11), v: rnd(22, 48), p: rnd(0, 6), a: rnd(.18, .5) });
+    }
+    if ((nextRocket -= dt) < 0) { nextRocket = gap(ms) * rnd(.7, 1.3); launch(); }
+  }
+  bx.fillStyle = "#ff8fb0";
+  hearts = hearts.filter(h => (h.y -= h.v * dt) > -30);
+  for (const h of hearts) {
+    bx.globalAlpha = h.a * Math.min(1, h.y / (H * .35));
+    if (bx.globalAlpha <= 0 || h.y < 0) continue;
+    heartPath(bx, h.x + Math.sin(t * .8 + h.p) * 14, h.y, h.s); bx.fill();
+  }
+
+  bx.globalCompositeOperation = "lighter";
+  bx.lineCap = "round";
+  rockets = rockets.filter(r => {
+    r.vy += 300 * dt; r.x += r.vx * dt; r.y += r.vy * dt;
+    if (r.vy > -30) { burst(r); return false; }
+    bx.globalAlpha = .8; bx.strokeStyle = r.color; bx.lineWidth = 2;
+    bx.beginPath(); bx.moveTo(r.x, r.y); bx.lineTo(r.x - r.vx * .05, r.y - r.vy * .05); bx.stroke();
+    return true;
+  });
+  const drag = Math.pow(.32, dt);
+  bx.lineWidth = 1.8;
+  sparks = sparks.filter(s => {
+    s.vx *= drag; s.vy = s.vy * drag + 62 * dt;
+    s.x += s.vx * dt; s.y += s.vy * dt;
+    if ((s.life -= s.fade * dt) <= 0) return false;
+    bx.globalAlpha = s.life * (letterOpen ? .55 : .95); bx.strokeStyle = s.color;
+    bx.beginPath(); bx.moveTo(s.x, s.y); bx.lineTo(s.x - s.vx * .07, s.y - s.vy * .07); bx.stroke();
+    return true;
+  });
+  bx.globalCompositeOperation = "source-over";
+  bx.globalAlpha = 1;
+
+  if (bits.length || front.dirty) {
+    fx.clearRect(0, 0, W, H);
+    front.dirty = bits.length > 0;
+    const slow = Math.pow(.3, dt);
+    bits = bits.filter(b => {
+      b.vx *= slow; b.vy = Math.min(190, b.vy * Math.pow(.55, dt) + 620 * dt);
+      b.x += (b.vx + Math.sin(t * 2 + b.t) * 26) * dt; b.y += b.vy * dt; b.a += b.va * dt;
+      if (b.y > H + 20) return false;
+      fx.save(); fx.translate(b.x, b.y); fx.rotate(b.a); fx.fillStyle = b.color;
+      if (b.heart) { heartPath(fx, 0, 0, b.w * .8); fx.fill(); }
+      else { fx.scale(1, Math.cos(t * 5 + b.t)); fx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); }
+      fx.restore();
+      return true;
+    });
+  }
+}
+function twinStar(x, y, rgb, t, p) {
+  const r = (15 + p * 15) * (calm ? 1 : 1 + .12 * Math.sin(t * 2));
+  const g = bx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(${rgb},.95)`); g.addColorStop(.18, `rgba(${rgb},.55)`); g.addColorStop(1, `rgba(${rgb},0)`);
+  bx.globalAlpha = 1; bx.fillStyle = g;
+  bx.beginPath(); bx.arc(x, y, r, 0, 6.283); bx.fill();
+  bx.fillStyle = "#fff";
+  bx.beginPath(); bx.arc(x, y, 2.2, 0, 6.283); bx.fill();
+}
+
+/* ---------- go ---------- */
+$("start").addEventListener("click", start);
+$("reopen").addEventListener("click", () => { const first = !started; started = true; openLetter(first); });
+$("close").addEventListener("click", closeLetter);
+$("skip").addEventListener("click", () => { skipping = true; handsOff = true; });
+$("wish").addEventListener("focus", () => { handsOff = true; });
+["wheel", "touchmove"].forEach(e => $("midnight").addEventListener(e, () => { handsOff = true; }, { passive: true }));
+document.querySelectorAll(".songbtn").forEach(b => b.addEventListener("click", () => song.paused ? playSong() : song.pause()));
+addEventListener("keydown", e => { if (e.key === "Escape" && letterOpen) closeLetter(); });
+
+resize();
+countFights(0);
+showSong();
+if (left() > 0) setLine("Press Start, Janni. I've saved sixty things to tell you.", null, true);
+tick();
+setInterval(tick, 100);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
